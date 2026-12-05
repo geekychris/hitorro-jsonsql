@@ -1,0 +1,25 @@
+stack: maven-library
+commands:
+  verify: |
+    mkdir -p "$PWD/.mvn-repo" && cat > "$PWD/.mvn-settings.xml" <<SETTINGS
+    <settings xmlns="http://maven.apache.org/SETTINGS/1.0.0">
+      <localRepository>$PWD/.mvn-repo</localRepository>
+      <profiles>
+        <profile>
+          <id>hitorro-maven</id>
+          <repositories>
+            <repository>
+              <id>hitorro-maven</id>
+              <url>https://raw.githubusercontent.com/geekychris/hitorro-maven/main</url>
+              <releases><enabled>true</enabled></releases>
+              <snapshots><enabled>false</enabled></snapshots>
+            </repository>
+          </repositories>
+        </profile>
+      </profiles>
+      <activeProfiles>
+        <activeProfile>hitorro-maven</activeProfile>
+      </activeProfiles>
+    </settings>
+    SETTINGS
+    mvn -B -s "$PWD/.mvn-settings.xml" verify

@@ -34,3 +34,7 @@ Thumbs.db
 
 # Test outputs
 test-output/
+
+# Local Maven build state (cloudstack.build.yaml)
+.mvn-repo/
+.mvn-settings.xml
